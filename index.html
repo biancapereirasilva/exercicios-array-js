@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercício 2 - Notas da Turma</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>Notas da Turma</h1>
+        <p class="subtitle">Cadastre notas e acompanhe as estatísticas em tempo real.</p>
+
+        <form id="grade-form" class="form" novalidate>
+          <label for="grade-input">Nota do aluno (0 a 10)</label>
+          <div class="input-row">
+            <input id="grade-input" type="number" min="0" max="10" step="0.1" placeholder="Ex.: 7.5" />
+            <button type="submit">Adicionar Nota</button>
+          </div>
+          <small id="feedback" class="feedback" aria-live="polite"></small>
+        </form>
+
+        <section class="stats-grid">
+          <article class="stat-item"><span>Média da turma</span><strong id="average">0.0</strong></article>
+          <article class="stat-item"><span>Aprovados (>= 6)</span><strong id="approved-count">0</strong></article>
+          <article class="stat-item"><span>Reprovados</span><strong id="failed-count">0</strong></article>
+        </section>
+
+        <section>
+          <h2>Tabela de notas</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nota original</th>
+                  <th>Nota arredondada</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+              <tbody id="grades-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="extra">
+          <h2>Notas aprovadas</h2>
+          <p id="approved-grades" class="pill-row">Nenhuma nota aprovada ainda.</p>
+
+          <h2>Notas arredondadas (map)</h2>
+          <p id="rounded-grades" class="pill-row">Nenhuma nota cadastrada ainda.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
